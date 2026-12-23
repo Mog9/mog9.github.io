@@ -86,7 +86,7 @@
       max-width: 650px;
       margin-top: auto;
       margin-bottom: 80px;
-      padding: 0 14px;
+      padding: 40px 14px 0 14px;
     }
 
     .exp-section-label {
@@ -117,25 +117,43 @@
     }
 
     .exp-desc {
-      margin: 16px 0 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .exp-desc li {
+      margin: 8px 0 0 0;
       font-size: 14px;
       color: var(--muted);
       line-height: 1.6;
-      margin-bottom: 8px;
-      padding-left: 16px;
-      position: relative;
     }
 
-    .exp-desc li::before {
-      content: "•";
+    .exp-item {
+      position: relative;
+      padding: 0 0 28px 28px;
+    }
+    .exp-item:last-child { padding-bottom: 0; }
+
+    /* dot for each role, with a line running down to the next one */
+    .exp-item::before {
+      content: "";
       position: absolute;
       left: 0;
-      color: var(--muted);
+      top: 7px;
+      width: 11px;
+      height: 11px;
+      box-sizing: border-box;
+      border-radius: 50%;
+      background: var(--text);
+    }
+    .exp-item::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 24px;
+      bottom: -1px;
+      width: 1px;
+      background: var(--border);
+    }
+    .exp-item:last-child::after { display: none; }
+    .exp-item:not(:first-child)::before {
+      background: var(--bg);
+      border: 1px solid var(--muted);
     }
 
     .footer {
@@ -218,15 +236,22 @@
 
     <div class="experience reveal" style="animation-delay: 0.7s;">
       <div class="exp-section-label">Experience</div>
-      <div class="exp-header">
-        <span class="exp-role">deep learning engineer — <strong>offtoning</strong></span>
-        <span class="exp-meta">jan 2026 — mar 2026</span>
+      <div class="exp-timeline">
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">member of technical staff — <strong>emulated</strong></span>
+            <span class="exp-meta">aug 2026 — present</span>
+          </div>
+          <p class="exp-desc">Building reinforcement learning environments for LLM agents: designing tasks, writing graders, and making rewards hard to hack</p>
+        </div>
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">deep learning engineer — <strong>offtoning</strong></span>
+            <span class="exp-meta">jan 2026 — mar 2026</span>
+          </div>
+          <p class="exp-desc">Built a deep learning framework from scratch in Python (NumPy and CuPy) with autograd and GPU acceleration, plus training and inference pipelines for image and video editing models</p>
+        </div>
       </div>
-      <ul class="exp-desc">
-        <li>Built a custom deep learning framework from scratch in Python with NumPy and CuPy backends supporting tensor ops, autograd, and GPU-accelerated computation</li>
-        <li>Implemented neural network modules, optimizers, mathematical kernels, and training pipelines for image and video editing models</li>
-        <li>Developed end-to-end model training, inference, and experimentation infrastructure for rapid deployment workflows</li>
-      </ul>
     </div>
   </div>
 
