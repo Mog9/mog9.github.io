@@ -1,0 +1,75 @@
+/* Shared by every page. Loaded after the page's own styles. */
+
+/* ---------- entrance animation ---------- */
+/* Short and light. Content is visible by default, so nothing stays hidden
+   if the animation doesn't run. */
+.reveal {
+  opacity: 1;
+  transform: none;
+  animation: siteReveal 0.35s ease-out backwards;
+}
+@keyframes siteReveal {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* ---------- page-to-page fade ---------- */
+/* Done by the browser, so links open immediately and ctrl/cmd-click works. */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+}
+
+/* ---------- images ---------- */
+/* width/height attributes reserve the space, CSS sets the real size */
+.figure img { height: auto; }
+.figure.small img { max-width: min(100%, 360px); }
+.figure.medium img { max-width: min(100%, 520px); }
+.figure.large img { max-width: min(100%, 720px); }
+
+/* ---------- video pages ---------- */
+/* The parts list only fits beside the player on wide windows. */
+@media (max-width: 1540px) {
+  .parts-sidebar {
+    position: static;
+    width: 100%;
+    max-width: 800px;
+    max-height: none;
+    margin-bottom: 32px;
+  }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 768px) {
+  .nav, .content, .projects-scroll, .playlists-scroll { padding-left: 20px; padding-right: 20px; }
+  .nav-center { gap: 16px; font-size: 14px; }
+
+  .footer, .social-links { gap: 12px; padding: 20px 12px; justify-content: space-evenly; }
+  .social { font-size: 12px; text-align: center; }
+
+  /* let the page itself scroll instead of a box inside it */
+  html:has(.page), body:has(.page) { height: auto; overflow: visible; }
+  .page { height: auto; min-height: 100vh; min-height: 100svh; overflow: visible; }
+  .projects-scroll, .playlists-scroll { overflow: visible; padding-bottom: 24px; }
+  .title { font-size: 34px; margin-top: 16px; }
+
+  .frame { width: 100%; border: 0; padding: 20px; }
+  .article { margin: 24px auto; min-width: 0; }
+  .article-title { font-size: 25px; letter-spacing: 0; }
+  .article p, .article li { overflow-wrap: anywhere; }
+
+  .video-title { font-size: 20px; }
+}
+@media (max-width: 600px) {
+  .playlist-card { flex-direction: column; }
+  .playlist-thumb { width: 100%; }
+}
+@media (max-width: 480px) {
+  .part-thumb { width: 110px; min-height: 62px; }
+  .part-info { padding: 12px 14px; }
+  .part-title { font-size: 14px; }
+}

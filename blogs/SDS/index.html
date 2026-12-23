@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Everything you need to know about Speculative Decoding Inference</title>
   <link rel="icon" href="/pic.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
@@ -106,18 +109,6 @@
       padding: 0;
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(10px);
-      animation: revealUp 0.6s ease-out forwards;
-    }
-
-    @keyframes revealUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .fade-out { opacity: 0; transition: opacity 0.25s ease-out; }
-
     figure {
       margin: 32px 0;
       text-align: center;
@@ -151,6 +142,7 @@
       color: var(--panel);
     }
   </style>
+  <link rel="stylesheet" href="/site.css">
 </head>
 
 <body>
@@ -158,23 +150,23 @@
 <div class="frame">
 
   <div class="nav">
-    <a href="/index.html" class="home-avatar reveal" style="animation-delay: 0.1s;">
-      <img src="/pic.jpg" alt="home">
+    <a href="/index.html" class="home-avatar">
+      <img src="/pic.jpg" width="36" height="36" alt="home">
     </a>
     <div></div>
   </div>
 
   <article class="article">
 
-    <h1 class="article-title reveal" style="animation-delay: 0.2s;">
+    <h1 class="article-title reveal" style="animation-delay: 0s;">
       Everything you need to know about Speculative Decoding Inference
     </h1>
 
-    <div class="article-meta reveal" style="animation-delay: 0.25s;">
+    <div class="article-meta reveal" style="animation-delay: 0.04s;">
       May 31, 2026
     </div>
 
-    <div class="reveal" style="animation-delay: 0.3s;">
+    <div class="reveal" style="animation-delay: 0.08s;">
 
       <h2>what is speculative decoding and why it works?</h2>
 
@@ -195,7 +187,7 @@
       </p>
 
       <figure class="figure medium">
-        <img src="img1.png" alt="speculative decoding overview">
+        <img src="img1.png" width="900" height="245" decoding="async" alt="speculative decoding overview">
       </figure>
 
       <h2>how does the verification step work?</h2>
@@ -221,7 +213,7 @@
       </p>
 
       <figure class="figure medium">
-        <img src="gif1.gif" alt="verification step animation">
+        <img src="gif1.webp" width="1280" height="720" loading="lazy" decoding="async" alt="verification step animation">
       </figure>
 
       <h2>draft model selection</h2>
@@ -239,7 +231,7 @@
       </p>
 
       <figure class="figure medium">
-        <img src="img2.png" alt="draft model tradeoffs">
+        <img src="img2.png" width="900" height="317" loading="lazy" decoding="async" alt="draft model tradeoffs">
       </figure>
 
       <h2>draft model approaches and variants</h2>
@@ -266,7 +258,7 @@
       </p>
 
       <figure class="figure medium">
-        <img src="img3.png" alt="EAGLE variants comparison">
+        <img src="img3.png" width="900" height="491" loading="lazy" decoding="async" alt="EAGLE variants comparison">
       </figure>
 
       <p>
@@ -284,7 +276,7 @@
       </p>
 
       <figure class="figure medium">
-        <img src="img4.png" alt="Medusa multiple prediction heads">
+        <img src="img4.png" width="900" height="694" loading="lazy" decoding="async" alt="Medusa multiple prediction heads">
       </figure>
 
       <p>
@@ -292,7 +284,7 @@
       </p>
 
       <figure class="figure medium">
-        <img src="img5.png" alt="Medusa tree verification">
+        <img src="img5.png" width="900" height="593" loading="lazy" decoding="async" alt="Medusa tree verification">
       </figure>
 
       <h3>3. lookahead decoding</h3>
@@ -310,7 +302,7 @@
       </p>
 
       <figure class="figure medium">
-        <img src="img6.png" alt="lookahead decoding n-gram matching">
+        <img src="img6.png" width="900" height="392" loading="lazy" decoding="async" alt="lookahead decoding n-gram matching">
       </figure>
 
       <h3>4. draft attention variants</h3>
@@ -370,12 +362,12 @@
       </p>
 
       <figure class="figure medium">
-        <img src="gif2.gif" alt="speculative decoding conclusion">
+        <img src="gif2.webp" width="800" height="910" loading="lazy" decoding="async" alt="speculative decoding conclusion">
       </figure>
 
     </div>
 
-    <div class="back-container reveal" style="animation-delay: 0.4s;">
+    <div class="back-container reveal" style="animation-delay: 0.12s;">
     <a href="/blogs/blog.html" class="back-link">
         ← back to blogs
     </a>
@@ -384,23 +376,6 @@
   </article>
 
 </div>
-
-<script>
-  document.querySelectorAll("a").forEach(link => {
-    const href = link.getAttribute("href");
-    if (!href || href.startsWith("#")) return;
-
-    link.addEventListener("click", e => {
-      e.preventDefault();
-      document.body.classList.add("fade-out");
-      setTimeout(() => { window.location.href = href; }, 200);
-    });
-  });
-
-  window.addEventListener("pageshow", () => {
-    document.body.classList.remove("fade-out");
-  });
-</script>
 
 </body>
 </html>

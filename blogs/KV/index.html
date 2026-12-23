@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KV Cache Compression with TurboQuant and KIVI</title>
   <link rel="icon" href="/pic.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
@@ -106,18 +109,6 @@
       padding: 0;
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(10px);
-      animation: revealUp 0.6s ease-out forwards;
-    }
-
-    @keyframes revealUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .fade-out { opacity: 0; transition: opacity 0.25s ease-out; }
-
     figure {
       margin: 32px 0;
       text-align: center;
@@ -157,6 +148,7 @@
       color: var(--panel);
     }
   </style>
+  <link rel="stylesheet" href="/site.css">
 </head>
 
 <body>
@@ -164,27 +156,27 @@
 <div class="frame">
 
   <div class="nav">
-    <a href="/index.html" class="home-avatar reveal" style="animation-delay: 0.1s;">
-      <img src="/pic.jpg" alt="home">
+    <a href="/index.html" class="home-avatar">
+      <img src="/pic.jpg" width="36" height="36" alt="home">
     </a>
     <div></div>
   </div>
 
   <article class="article">
 
-    <h1 class="article-title reveal" style="animation-delay: 0.2s;">
+    <h1 class="article-title reveal" style="animation-delay: 0s;">
       KV Cache Compression with TurboQuant and KIVI
     </h1>
 
-    <div class="article-meta reveal" style="animation-delay: 0.25s;">
+    <div class="article-meta reveal" style="animation-delay: 0.04s;">
       June 9, 2026
     </div>
 
-    <p class="reveal" style="animation-delay: 0.3s;">
+    <p class="reveal" style="animation-delay: 0.08s;">
       I was reading and working on a project related to KV cache compression recently, and while going through different papers and implementations I thought it would be nice to make a small writeup on two really interesting approaches here, KIVI and TurboQuant. Both of them try to solve the same problem in different ways, which is reducing KV cache memory usage without hurting model quality or inference speed too much.
     </p>
 
-    <p class="reveal" style="animation-delay: 0.35s;">
+    <p class="reveal" style="animation-delay: 0.12s;">
       Every generated token adds new keys and values into memory, and at very large sequence lengths the KV cache can actually take more memory than the model weights themselves. On top of that, attention becomes heavily memory bandwidth bound because the GPU constantly has to read massive amounts of KV data during decoding. This is what pushed researchers toward KV cache compression and quantization.
     </p>
 
@@ -203,7 +195,7 @@
     </p>
 
     <figure class="figure large">
-      <img src="img1.png" alt="KIVI quantization diagram">
+      <img src="img1.png" width="1200" height="600" decoding="async" alt="KIVI quantization diagram">
     </figure>
 
     <p>
@@ -229,7 +221,7 @@
     </p>
 
     <figure class="figure large">
-      <img src="img2.png" alt="TurboQuant pipeline diagram">
+      <img src="img2.png" width="1200" height="600" loading="lazy" decoding="async" alt="TurboQuant pipeline diagram">
     </figure>
 
     <p>
@@ -240,7 +232,7 @@
       Since I have a good amount of GPU available, I'll try my best to show a proper implementation of KV cache compression soon, maybe even benchmarking different approaches and seeing how close they actually get to FP16 quality and throughput in practice. I also saw a discussion where using NVFP4 instead of FP8 for KV cache storage reported surprisingly small accuracy drops while fitting around 1.78x more KV cache in memory. Haven't tested it myself yet, something I definitely want to experiment with and benchmark properly too. Stay tuned, thanks for reading.
     </p>
 
-    <div class="back-container reveal" style="animation-delay: 0.4s;">
+    <div class="back-container reveal" style="animation-delay: 0.16s;">
       <a href="/blogs/blog.html" class="back-link">
         ← back to blogs
       </a>
@@ -249,23 +241,6 @@
   </article>
 
 </div>
-
-<script>
-  document.querySelectorAll("a").forEach(link => {
-    const href = link.getAttribute("href");
-    if (!href || href.startsWith("#")) return;
-
-    link.addEventListener("click", e => {
-      e.preventDefault();
-      document.body.classList.add("fade-out");
-      setTimeout(() => { window.location.href = href; }, 200);
-    });
-  });
-
-  window.addEventListener("pageshow", () => {
-    document.body.classList.remove("fade-out");
-  });
-</script>
 
 </body>
 </html>

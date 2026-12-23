@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Custom Memory Allocator from Scratch</title>
   <link rel="icon" href="/pic.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
@@ -106,18 +109,6 @@
       padding: 0;
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(10px);
-      animation: revealUp 0.6s ease-out forwards;
-    }
-
-    @keyframes revealUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .fade-out { opacity: 0; transition: opacity 0.25s ease-out; }
-
     figure {
       margin: 32px 0;
       text-align: center;
@@ -157,6 +148,7 @@
       color: var(--panel);
     }
   </style>
+  <link rel="stylesheet" href="/site.css">
 </head>
 
 <body>
@@ -164,23 +156,23 @@
 <div class="frame">
 
   <div class="nav">
-    <a href="/index.html" class="home-avatar reveal" style="animation-delay: 0.1s;">
-      <img src="/pic.jpg" alt="home">
+    <a href="/index.html" class="home-avatar">
+      <img src="/pic.jpg" width="36" height="36" alt="home">
     </a>
     <div></div>
   </div>
 
   <article class="article">
 
-    <h1 class="article-title reveal" style="animation-delay: 0.2s;">
+    <h1 class="article-title reveal" style="animation-delay: 0s;">
       Custom Memory Allocator from Scratch in C/C++
     </h1>
 
-    <div class="article-meta reveal" style="animation-delay: 0.25s;">
+    <div class="article-meta reveal" style="animation-delay: 0.04s;">
       April 28, 2026
     </div>
 
-    <div class="reveal" style="animation-delay: 0.3s;">
+    <div class="reveal" style="animation-delay: 0.08s;">
 
       <p>
         Every program thinks it owns the entire memory on your machine. That's a lie the OS tells it, and it's a useful one.
@@ -203,7 +195,7 @@
       </p>
 
       <figure class="figure medium">
-        <img src="img1.png" alt="virtual memory mapping">
+        <img src="img1.png" width="900" height="494" decoding="async" alt="virtual memory mapping">
 
       </figure>
 
@@ -226,7 +218,7 @@
       </p>
 
       <figure class="figure medium">
-        <img src="img2.png" alt="page fault flow">
+        <img src="img2.png" width="900" height="600" loading="lazy" decoding="async" alt="page fault flow">
 
       </figure>
 
@@ -251,7 +243,7 @@
       </p>
 
       <figure class="figure medium">
-        <img src="img3.png" alt="heap fragmentation with sbrk">
+        <img src="img3.png" width="900" height="600" loading="lazy" decoding="async" alt="heap fragmentation with sbrk">
 
       </figure>
 
@@ -260,7 +252,7 @@
       </p>
 
       <figure class="figure medium">
-        <img src="img4.png" alt="large allocation heap bloat">
+        <img src="img4.png" width="900" height="600" loading="lazy" decoding="async" alt="large allocation heap bloat">
 
       </figure>
 
@@ -301,7 +293,7 @@
       </p>
 
       <figure class="figure medium">
-        <img src="img5.png" alt="mmap allocates separate region">
+        <img src="img5.png" width="900" height="600" loading="lazy" decoding="async" alt="mmap allocates separate region">
 
       </figure>
 
@@ -338,7 +330,7 @@
       </p>
 
       <figure class="figure medium">
-        <img src="img6.png" alt="block header layout in memory">
+        <img src="img6.png" width="900" height="370" loading="lazy" decoding="async" alt="block header layout in memory">
 
       </figure>
 
@@ -382,7 +374,7 @@ meta-&gt;is_free = true;</code></pre>
       </p>
 
       <figure class="figure medium">
-        <img src="img7.png" alt="free list walk">
+        <img src="img7.png" width="900" height="600" loading="lazy" decoding="async" alt="free list walk">
 
       </figure>
 
@@ -424,7 +416,7 @@ while(current != NULL &amp;&amp; !(current-&gt;is_free &amp;&amp; current-&gt;si
       </p>
 
       <figure class="figure medium">
-        <img src="img8.png" alt="block reuse address proof">
+        <img src="img8.png" width="900" height="319" loading="lazy" decoding="async" alt="block reuse address proof">
 
       </figure>
 
@@ -439,7 +431,7 @@ while(current != NULL &amp;&amp; !(current-&gt;is_free &amp;&amp; current-&gt;si
       </p>
 
       <figure class="figure medium">
-        <img src="img9.png" alt="misaligned access">
+        <img src="img9.png" width="900" height="600" loading="lazy" decoding="async" alt="misaligned access">
 
       </figure>
 
@@ -504,7 +496,7 @@ while(current != NULL &amp;&amp; !(current-&gt;is_free &amp;&amp; current-&gt;si
       </p>
 
       <figure class="figure medium">
-        <img src="img10.png" alt="fragmentation from best fit">
+        <img src="img10.png" width="900" height="600" loading="lazy" decoding="async" alt="fragmentation from best fit">
 
       </figure>
 
@@ -523,7 +515,7 @@ while(current != NULL &amp;&amp; !(current-&gt;is_free &amp;&amp; current-&gt;si
       </p>
 
       <figure class="figure medium">
-        <img src="img11.png" alt="external fragmentation">
+        <img src="img11.png" width="900" height="450" loading="lazy" decoding="async" alt="external fragmentation">
 
       </figure>
 
@@ -546,7 +538,7 @@ while(current != NULL &amp;&amp; !(current-&gt;is_free &amp;&amp; current-&gt;si
 }</code></pre>
 
       <figure class="figure medium">
-        <img src="img12.png" alt="forward coalescing">
+        <img src="img12.png" width="900" height="450" loading="lazy" decoding="async" alt="forward coalescing">
 
       </figure>
 
@@ -569,7 +561,7 @@ if(current &amp;&amp; current-&gt;is_free &amp;&amp;
 }</code></pre>
 
       <figure class="figure medium">
-        <img src="img13.png" alt="backward coalescing">
+        <img src="img13.png" width="900" height="450" loading="lazy" decoding="async" alt="backward coalescing">
 
       </figure>
 
@@ -588,7 +580,7 @@ if(current &amp;&amp; current-&gt;is_free &amp;&amp;
       </p>
 
       <figure class="figure medium">
-        <img src="img14.png" alt="mmap non-adjacent regions">
+        <img src="img14.png" width="900" height="600" loading="lazy" decoding="async" alt="mmap non-adjacent regions">
 
       </figure>
 
@@ -621,7 +613,7 @@ pool_current += total_size;</code></pre>
       </p>
 
       <figure class="figure medium">
-        <img src="img15.png" alt="contiguous pool enables coalescing">
+        <img src="img15.png" width="900" height="227" loading="lazy" decoding="async" alt="contiguous pool enables coalescing">
 
       </figure>
 
@@ -649,7 +641,7 @@ pool_current += total_size;</code></pre>
 
     </div>
 
-    <div class="back-container reveal" style="animation-delay: 0.4s;">
+    <div class="back-container reveal" style="animation-delay: 0.12s;">
     <a href="/blogs/blog.html" class="back-link">
         ← back to blogs
     </a>
@@ -658,23 +650,6 @@ pool_current += total_size;</code></pre>
   </article>
 
 </div>
-
-<script>
-  document.querySelectorAll("a").forEach(link => {
-    const href = link.getAttribute("href");
-    if (!href || href.startsWith("#")) return;
-
-    link.addEventListener("click", e => {
-      e.preventDefault();
-      document.body.classList.add("fade-out");
-      setTimeout(() => { window.location.href = href; }, 200);
-    });
-  });
-
-  window.addEventListener("pageshow", () => {
-    document.body.classList.remove("fade-out");
-  });
-</script>
 
 </body>
 </html>

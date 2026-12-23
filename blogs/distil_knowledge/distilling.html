@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Distilling Knowledge</title>
   <link rel="icon" href="/pic.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
@@ -112,25 +115,6 @@
       padding: 0;
     }
 
-    /* ANIMATIONS */
-    .reveal {
-      opacity: 0;
-      transform: translateY(10px);
-      animation: revealUp 0.6s ease-out forwards;
-    }
-
-    @keyframes revealUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .fade-out {
-      opacity: 0;
-      transition: opacity 0.25s ease-out;
-    }
-
     figure {
     margin: 32px 0;
     text-align: center;
@@ -182,6 +166,7 @@
     }
 
   </style>
+  <link rel="stylesheet" href="/site.css">
 </head>
 
 <body>
@@ -190,8 +175,8 @@
 
   <!-- NAV -->
   <div class="nav">
-    <a href="/index.html" class="home-avatar reveal" style="animation-delay: 0.1s;">
-      <img src="/pic.jpg" alt="home">
+    <a href="/index.html" class="home-avatar">
+      <img src="/pic.jpg" width="36" height="36" alt="home">
     </a>
 
     <div></div>
@@ -205,15 +190,15 @@
   <!-- ARTICLE -->
   <article class="article">
 
-    <h1 class="article-title reveal" style="animation-delay: 0.2s;">
+    <h1 class="article-title reveal" style="animation-delay: 0s;">
       Distilling the Knowledge in a Neural Network
     </h1>
 
-    <div class="article-meta reveal" style="animation-delay: 0.25s;">
+    <div class="article-meta reveal" style="animation-delay: 0.04s;">
       19 Dec 2025
     </div>
 
-    <div class="reveal" style="animation-delay: 0.3s;">
+    <div class="reveal" style="animation-delay: 0.08s;">
       <p>
       Knowledge distillation is one of those ideas in machine learning that sounds simple, 
       but completely changes how you think about supervision. Instead of training models only on hard labels,
@@ -229,7 +214,7 @@
       </p>
 
       <figure class="figure medium">
-      <img src="pic1.jpg" alt="flow">
+      <img src="pic1.jpg" width="1200" height="578" decoding="async" alt="flow">
        <figcaption>
           Figure 1: Example of Distilled Model
         </figcaption>
@@ -258,7 +243,7 @@
       </p>
       
       <figure class="figure small">
-        <img src="pic2.png" alt="dog and cat distil">
+        <img src="pic2.webp" width="547" height="337" loading="lazy" decoding="async" alt="dog and cat distil">
         <figcaption>
             Figure 2: Knowledge distillation illustrated with a dog–cat example. 
             A pretrained teacher provides soft labels that encode uncertainty and similarity between classes, 
@@ -279,7 +264,7 @@
       </p>
       
       <figure class="figure small">
-        <img src="pic3.png" alt="paper equation softmax w/temp">
+        <img src="pic3.png" width="193" height="74" loading="lazy" decoding="async" alt="paper equation softmax w/temp">
         <figcaption>
           Figure 3: Research Paper Equation for Softmax with Temperature
         </figcaption>
@@ -292,7 +277,7 @@
         </p>
         
         <figure class="figure small">
-          <img src="pic4.png" alt="student output">
+          <img src="pic4.png" width="598" height="433" loading="lazy" decoding="async" alt="student output">
           <figcaption>
             Figure 4: Student Model Output
           </figcaption>
@@ -320,7 +305,7 @@
     </div>
 
     
-    <div class="back-container reveal" style="animation-delay: 0.4s;">
+    <div class="back-container reveal" style="animation-delay: 0.12s;">
     <a href="/blogs/blog.html" class="back-link">
         ← back to blogs
     </a>
@@ -329,26 +314,6 @@
   </article>
 
 </div>
-
-<script>
-  document.querySelectorAll("a").forEach(link => {
-    const href = link.getAttribute("href");
-    if (!href || href.startsWith("#")) return;
-
-    link.addEventListener("click", e => {
-      e.preventDefault();
-      document.body.classList.add("fade-out");
-
-      setTimeout(() => {
-        window.location.href = href;
-      }, 200);
-    });
-  });
-
-  window.addEventListener("pageshow", () => {
-    document.body.classList.remove("fade-out");
-  });
-</script>
 
 </body>
 </html>
